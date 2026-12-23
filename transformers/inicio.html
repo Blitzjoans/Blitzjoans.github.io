@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Colección Transformers</title><link rel="icon" href="p/icono.png">
+<style>:root{--bg:#F3F4F6;--panel:#fff;--text:#16181D;--muted:#5B6270;--line:#E5E7EB;--line2:#D7DAE0;--border:#C9CDD4;--soft:#F3F4F6;--soft2:#EEF0F3;--accent:#1F5FBF;--danger-tx:#A32A17;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1115;--panel:#181B21;--text:#E8EAEE;--muted:#9AA1AD;--line:#2A2E37;--line2:#343944;--border:#454B57;--soft:#20242B;--soft2:#262A32;--accent:#3A78D8;--danger-tx:#FF8A76;color-scheme:dark}a{color:#A9C8F6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}h1,h2{font-family:"Space Grotesk",Inter,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55}
+header{background:#16181D;color:#fff;padding:18px 0}header b{font:700 20px "Space Grotesk",sans-serif}main,header div{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}main{padding-top:28px;padding-bottom:60px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+.bt{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--panel);display:inline-flex;align-items:center;gap:8px}.bt.azul{background:var(--accent);border:0;color:#fff;font-weight:600}
+main .pc-caja{max-width:none;border:1px solid var(--line2);margin:20px 0 0}details>summary{cursor:pointer;font-weight:600;padding:4px 0}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}input[type=file]{padding:8px}</style>
+<link rel="stylesheet" href="p/local.css"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#16181D"><link rel="icon" href="p/icono.png"><script>window.CTF={pruebas:false};</script><script src="p/movil.js"></script><script src="p/google.js"></script></head>
+<body><header><div><b>Colección Transformers</b></div></header><main>
+<h1>Trae tu colección a este móvil</h1><p>Vas a tener aquí la web entera y tus dos Excel. Las fotos, si quieres. Funciona sin internet y, cuando lo hay, se pone al día con Drive.</p>
+<section class="pc-caja" id="enlace"></section>
+<section class="pc-caja"><details><summary>No tengo Drive a mano: empezar con mis Excel</summary><p>Usa una copia de seguridad de tu colección y la plantilla. Más adelante puedes enlazarlo con Drive desde Ajustes.</p>
+<form id="fx"><label class="pc-campo"><b>Tu colección (.xlsx)</b><input type="file" name="c" accept=".xlsx" required></label><label class="pc-campo"><b>La plantilla (.xlsx)</b><input type="file" name="p" accept=".xlsx" required></label><div class="pc-acc"><button class="bt azul">Empezar</button></div><p class="pc-res" role="status"></p></form></details></section></main>
+<script src="p/puente.js"></script><script src="p/ayuda.js"></script><script src="p/movil_pantallas.js"></script><script src="p/enlace.js"></script>
+<script>
+pintarEnlace(document.getElementById('enlace'),function(){location.replace('./');});
+window.addEventListener('pagehide',function(){CTF.pc('meVoy',{c:CTFP.cid},true).catch(function(){});});
+var es=new EventSource('/eventos?t='+CTF.token+'&c='+CTFP.cid);CTFP.escuchar(es);es.addEventListener('estado',function(e){if(CTF.alPaso)CTF.alPaso(JSON.parse(e.data).paso);});
+function b64(f){return new Promise(function(ok,mal){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=mal;r.readAsDataURL(f);});}
+var fx=document.getElementById('fx'),rx=fx.querySelector('.pc-res');fx.onsubmit=function(ev){ev.preventDefault();var b=fx.querySelector('.azul');b.disabled=true;rx.className='pc-res';rx.textContent='Leyendo los Excel…';
+Promise.all([b64(fx.c.files[0]),b64(fx.p.files[0])]).then(function(x){return CTF.pc('excel',{c:x[0],p:x[1]});}).then(function(r){rx.textContent='Listo: '+r.figuras+' figuras tuyas y '+r.catalogo+' del catálogo.';setTimeout(function(){location.replace('./');},700);},function(e){b.disabled=false;rx.className='pc-res pc-mal';rx.textContent=e.message;});};
+</script></body></html>
