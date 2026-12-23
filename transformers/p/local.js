@@ -21,6 +21,8 @@
     if (!PC.enlazado) return [CTF.movil ? 'En este móvil' : 'En este equipo', ''];
     if (PC.freno || PC.conflictos) return [PC.conflictos ? n(PC.conflictos, 'dato que revisar', 'datos que revisar') : 'Necesita que mires algo', 'pc-ojo'];
     if (PC.tipoError && !SINRED(PC.tipoError)) return ['Problema con Drive', 'err'];
+    if (PC.oculto === 'entrando') return ['Esperando a que inicies sesión', 'pc-ojo'];
+    if (PC.puente === 'fallo' && PC.causa === 'sesion') return ['Falta iniciar sesión' + (PC.pendientes ? ' · ' + num(PC.pendientes) + ' por enviar' : ''), 'pc-ojo'];
     if (PC.puente !== 'listo') return [(PC.puente === 'fallo' ? (navigator.onLine ? 'Sin conectar con Drive' : 'Sin conexión') : 'Conectando con Drive…') + (PC.pendientes ? ' · ' + num(PC.pendientes) + ' por enviar' : ''), PC.puente === 'fallo' && navigator.onLine ? 'pc-ojo' : ''];
     if (PC.haciendo) return [PC.haciendo, ''];
     if (PC.enLinea === false) return ['Sin conexión' + (PC.pendientes ? ' · ' + num(PC.pendientes) + ' por enviar' : ''), ''];
@@ -44,8 +46,12 @@
     else if (f) x = ['freno', 'Vas a quitar ' + num(f.n) + ' figuras de Drive de una vez.', [['verPend', 'Ver cuáles'], ['frenoSi', 'Quitarlas', 'azul']]];
     else if (PC.conflictos) x = ['conf', n(PC.conflictos, 'dato es distinto', 'datos son distintos') + ' aquí y en Drive porque ' + (PC.conflictos === 1 ? 'lo cambiaste' : 'los cambiaste') + ' en los dos sitios.', [['verConf', 'Elegir', 'azul']]];
     else if (PC.porAprobar && PC.pendientes) x = ['apr', n(PC.pendientes, 'cambio listo', 'cambios listos') + ' para enviar a Drive. Las primeras veces te lo pregunto.', [['verPend', 'Revisar y enviar', 'azul']]];
+    else if (PC.enlazado && PC.oculto === 'entrando') x = ['entrando', 'Inicia sesión en la ventana de Google que se ha abierto, con la cuenta de la colección. Cuando te diga que ya puedes cerrarla, ciérrala.', []];
+    else if (PC.enlazado && PC.puente === 'fallo' && PC.causa === 'sesion') x = ['puente', 'Para conectar con Drive, inicia sesión en Google una vez dentro del programa. Después no hará falta ninguna ventana.', [['entrar', 'Iniciar sesión', 'azul'], ['conectar', 'Usar una ventana']]];
+    else if (PC.enlazado && PC.puente === 'listo' && PC.via === 'ventana' && PC.oculto === 'sesion') x = ['ventana', 'Estás conectado con una ventana aparte. Si inicias sesión una vez dentro del programa, ya no la necesitarás.', [['entrar', 'Iniciar sesión', 'azul'], ['luegoV', 'Ahora no']]];
     else if (PC.enlazado && PC.puente === 'fallo' && PC.causa === 'cookies') x = ['puente', 'Tu navegador no deja que esta página se conecte con Drive en segundo plano. Se arregla una sola vez. Mientras, lo que guardes se queda aquí.', [['ayudaCookies', 'Cómo arreglarlo', 'azul'], ['conectar', 'Usar una ventana']]];
     else if (PC.enlazado && PC.puente === 'listo' && PC.via === 'ventana' && PC.causa === 'cookies') x = ['ventana', 'Conectado con la ventana aparte. Si le das permiso al navegador una vez, no la necesitarás más.', [['ayudaCookies', 'Cómo quitarla', 'azul'], ['luegoV', 'Ahora no']]];
+    else if (PC.enlazado && PC.puente === 'fallo' && PC.oculto === 'marcha') { if (PC.causa === 'duda') x = ['puente', 'No consigo conectar con tu Drive. Si Google te ha cerrado la sesión, iníciala otra vez. Lo que guardes se queda aquí y se enviará al conectar.', [['entrar', 'Iniciar sesión', 'azul'], ['reintenta', 'Reintentar']]]; else if (navigator.onLine) x = ['puente', 'Ahora mismo no llego a tu Drive. Lo sigo intentando solo; lo que guardes se queda aquí y se enviará al conectar.', [['reintenta', 'Reintentar', 'azul'], ['luego', 'Ahora no']]]; }
     else if (PC.enlazado && PC.puente === 'fallo' && navigator.onLine) x = ['puente', 'No he podido conectar con tu Drive desde este navegador. Lo que guardes se queda aquí y se enviará al conectar.', X ? [['ayudaMovil', 'Qué hago', 'azul'], ['luego', 'Ahora no']] : [['conectar', 'Conectar', 'azul'], ['luego', 'Ahora no']]];
     else if (PC.tipoError && !SINRED(PC.tipoError) && PC.enlazado) x = ['err' + PC.error, PC.error + ' Lo que guardes se queda aquí y se enviará cuando se arregle.', [['cerrarBarra', 'Vale']]];
     else if (PC.avisos && PC.avisos.length) { var a = PC.avisos, u = a[a.length - 1]; x = ['av', '«' + u.figura + '» (' + u.h + '): ' + (u.t === 'recuperada' ? 'se había quitado en un sitio y cambiado aquí. La he conservado.' : 'la quitaste aquí, pero en Drive había cambiado. La he conservado.') + (a.length > 1 ? ' Y ' + (a.length - 1) + ' más.' : ''), [['avisosOk', 'Entendido']]]; }
@@ -102,10 +108,13 @@
     if (!PC.enlazado) L.push(ajFila('Enlazar con Drive', 'Ahora mismo todo se guarda solo en este equipo.', b('enlazar', 'Enlazar', 'azul')));
     else {
       var r = resumenEstado(), t = PC.tipoError && !SINRED(PC.tipoError) ? PC.error : 'Última vez: ' + cuando(PC.ultimaOk) + '.' + (PC.pendientes ? ' Por enviar: ' + num(PC.pendientes) + '.' : '');
-      L.push(ajFila(esc(r[0]), esc(t), PC.puente === 'fallo' ? b('conectar', 'Conectar', 'azul') : b('ahora', 'Sincronizar ahora')));
+      L.push(ajFila(esc(r[0]), esc(t), PC.puente === 'fallo' ? (PC.causa === 'sesion' ? '' : PC.oculto === 'marcha' ? b('reintenta', 'Reintentar') + (PC.causa === 'duda' ? b('entrar', 'Iniciar sesión', 'azul') : '') : b('conectar', 'Conectar', 'azul')) : b('ahora', 'Sincronizar ahora')));
       if (PC.conflictos) L.push(ajFila('Datos distintos en los dos sitios', n(PC.conflictos, 'dato', 'datos') + ' por decidir.', b('verConf', 'Elegir', 'azul')));
       if (PC.pendientes && !PC.automatico) L.push(ajFila('Cambios por enviar', 'Míralos antes de que lleguen a Drive.', b('verPend', 'Revisar', 'azul')));
-      if (PC.puente === 'listo' && PC.via === 'ventana') L.push(ajFila('Conectado con una ventana aparte', 'Déjala minimizada' + (PC.causa === 'cookies' ? ', o dale permiso al navegador y se cierra sola.' : '.'), PC.causa === 'cookies' ? b('ayudaCookies', 'Cómo quitarla') : b('detalles', 'Copiar detalles')));
+      if (PC.oculto === 'marcha' && PC.puente === 'listo') L.push(ajFila('Sesión de Google del programa', 'Se usa solo para tu colección, sin ventana a la vista. La guarda tu navegador en este equipo.', b('olvidar', 'Cerrar sesión')));
+      else if (PC.oculto === 'sesion' && (PC.puente === 'fallo' || PC.via === 'ventana')) L.push(ajFila('Conectar sin ventana extra', 'Inicia sesión en Google una vez dentro del programa.', b('entrar', 'Iniciar sesión', 'azul') + b('detalles', 'Copiar detalles')));
+      else if (PC.oculto === 'entrando') L.push(ajFila('Esperando a que inicies sesión', 'Hazlo en la ventana de Google que se ha abierto y ciérrala cuando te lo diga.', ''));
+      else if (PC.puente === 'listo' && PC.via === 'ventana') L.push(ajFila('Conectado con una ventana aparte', 'Déjala minimizada' + (PC.causa === 'cookies' ? ', o dale permiso al navegador y se cierra sola.' : '.'), PC.causa === 'cookies' ? b('ayudaCookies', 'Cómo quitarla') : b('detalles', 'Copiar detalles')));
       else if (PC.puente === 'fallo') L.push(ajFila('No conecta', PC.causa === 'cookies' ? 'El navegador bloquea la conexión en segundo plano.' : 'Google no ha dejado abrir tu web desde aquí.', PC.causa === 'cookies' ? b('ayudaCookies', 'Cómo arreglarlo') : b('detalles', 'Copiar detalles')));
       L.push(ajFila('Enviar mis cambios solo', 'Al momento si hay internet; si no, en cuanto vuelva.', '<label class="sw"><input type="checkbox" role="switch" data-pcs="automatico"' + (PC.automatico ? ' checked' : '') + ' aria-label="Enviar mis cambios solo"><span aria-hidden="true"></span></label>'));
     }
@@ -127,6 +136,8 @@
 
   /* ---------- Botones ---------- */
   var HACER = {
+    reintenta: function () { pc('reintenta').catch(falla); aviso('Vuelvo a intentarlo…'); },
+    entrar: function () { if (CTFP.estado === 'listo' && CTFP.via === 'ventana') CTFP.soltarVentana(); pc('entrar').catch(falla); }, olvidar: function () { pc('olvidar').then(function () { aviso('Sesión cerrada. Tus datos siguen aquí.'); }, falla); },
     conectar: function () { if (!CTFP.abrirVentana()) aviso('El navegador ha bloqueado la ventana. Permite las ventanas emergentes de esta página.', true); oculta = 'puente'; barra(); }, luego: function () { oculta = 'puente'; barra(); }, luegoV: function () { oculta = 'ventana'; barra(); }, luegoN: function () { oculta = 'nueva'; barra(); }, ayudaCookies: function () { abrirV(function (c) { c.innerHTML = ayudaCookies(); }); },
     detalles: function () { navigator.clipboard.writeText('Versión ' + PC.version + '\n' + (CTFP.diag.join('\n') || 'Sin detalles') + '\nVía: ' + (PC.via || '-') + '  Causa: ' + (PC.causa || '-') + '\n' + navigator.userAgent).then(function () { aviso('Detalles copiados. Pégalos donde los necesites.'); }, falla); },
     acceso: function () { pc('acceso').then(function () { aviso('Ya tienes «Colección Transformers» en el escritorio.'); }, falla); },
@@ -159,7 +170,8 @@
   window.addEventListener('online', repinta); window.addEventListener('offline', repinta);
   CTF.alNueva = CTF.alInstalar = function () { repinta(); };
   function repinta() { ponerEstado(); barra(); if (S.ajustesAbierto && S.datos) pintar(); }
-  es.addEventListener('estado', function (e) { PC = JSON.parse(e.data); vivo = true; if ((PC.puente === 'listo' && oculta === 'puente') || (PC.via !== 'ventana' && oculta === 'ventana')) oculta = ''; if (CTF.alPaso) CTF.alPaso(PC.paso); repinta(); });
+  function otraVez() { if (aMedias()) { setTimeout(otraVez, 3000); return; } var h = false; Object.keys(ARCH).forEach(function (k) { if (ARCH[k] === '') { delete ARCH[k]; delete PIDIENDO[k]; h = true; } }); if (h && S.datos) { delete PUESTO['z-cont']; delete PUESTO['z-vent']; pintar(); } } // fotos que no llegaron por falta de conexión
+  es.addEventListener('estado', function (e) { var antes = PC.puente; PC = JSON.parse(e.data); if (PC.puente === 'listo' && antes !== 'listo') setTimeout(otraVez, 300); vivo = true; if ((PC.puente === 'listo' && oculta === 'puente') || (PC.via !== 'ventana' && oculta === 'ventana')) oculta = ''; if (CTF.alPaso) CTF.alPaso(PC.paso); repinta(); });
   es.addEventListener('datos', function (e) { var d = JSON.parse(e.data); refrescar(); if (d.n) aviso(d.k === 'P' ? 'El catálogo ha cambiado en Drive y ya está al día aquí.' : 'Al día: ' + n(d.n, 'cambio que ha llegado', 'cambios que han llegado') + '.'); });
   es.addEventListener('tarea', function () { refrescar(); });
   es.addEventListener('adios', function () { es.close(); document.body.innerHTML = '<div style="max-width:520px;margin:18vh auto;padding:0 20px;text-align:center"><h1>El programa se ha cerrado</h1><p>Todo está guardado. Ya puedes cerrar esta pestaña.</p></div>'; });

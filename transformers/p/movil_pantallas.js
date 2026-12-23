@@ -10,7 +10,7 @@ window.CTFMovil = {
     if (f.fase === 'vacio') return [ajFila('Fotos', mias ? 'En Drive no hay fotos guardadas de tus figuras.' : 'En Drive no hay fotos guardadas.', b('mirarFotos', 'Volver a mirar'))];
     var elegir = b('fotosMias', 'Solo las de mis figuras') + b('fotosTodas', 'Todas');
     if (f.fase === 'hecho') return [ajFila(mias ? 'Guardadas las fotos de tus figuras' : 'Guardadas todas las fotos', 'Se ven sin internet. Las nuevas se traen solas.', b('mirarFotos', 'Comprobar')), ajFila('Cambiar', '', (mias ? b('fotosTodas', 'Bajar todas') : '') + b('borrarFotos', 'Borrarlas del móvil'))];
-    return [ajFila('Guardar fotos en el móvil', 'No hace falta: con internet se ven igual. Guárdalas si quieres verlas también sin conexión.' + (f.error ? ' ' + esc(f.error) : ''), elegir)];
+    return [ajFila('Guardar fotos en el móvil', 'No hace falta: con internet se traen de tu Drive según las ves. Guárdalas si quieres verlas todas al instante y también sin conexión.' + (f.error ? ' ' + esc(f.error) : ''), elegir)];
   },
   pestana: function (PC, u) {
     var b = u.b, L = [], r = u.resumenEstado();

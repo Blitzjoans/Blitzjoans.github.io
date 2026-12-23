@@ -16,7 +16,7 @@ function pintarEnlace(el, alTerminar) {
     bt.disabled = true; dice('Leyendo tus hojas…');
     CTF.pc('enlazar', { url: CTFP.url, modo: modo }).then(function (r) {
       bt.disabled = false;
-      if (!r.elegir) { dice('Enlazado: ' + r.figuras + ' figuras tuyas y ' + r.catalogo + ' del catálogo.'); setTimeout(alTerminar, 900); return; }
+      if (!r.elegir) { dice('Enlazado: ' + r.figuras + ' figuras tuyas y ' + r.catalogo + ' del catálogo.'); if (!CTF.movil && CTFP.via === 'ventana') CTFP.soltarVentana(); setTimeout(alTerminar, 900); return; }
       var x = r.elegir, s = x.subir;
       res.innerHTML = '<b>Lo de este equipo (' + x.aqui + ' figuras) no es igual que lo de Drive (' + x.alli + ').</b> ¿Con cuál te quedas?<div class="pc-dos"><button type="button" data-m="drive"><b>Lo de Drive</b><small>Sustituye lo de este equipo. Se guarda una copia de lo que hay ahora.</small></button><button type="button" data-m="mio"><b>Lo de este equipo</b><small>Drive recibirá ' + s.altas + ' figuras nuevas, ' + s.cambios + ' cambiadas y ' + s.bajas + ' quitadas. Antes de enviarlo te lo enseñará.</small></button></div>';
       res.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { enviar(b.getAttribute('data-m')); }; });
