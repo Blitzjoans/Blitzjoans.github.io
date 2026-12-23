@@ -1,6 +1,16 @@
 /* Lo que cambia en las pantallas cuando esto corre como app del móvil. */
 window.CTFMovil = {
   tab: 'Este móvil',
+  /* Al entrar en una línea se van trayendo todas sus fotos por detrás, con wifi o con datos. */
+  adelanta: function (estado) {
+    var de = '', hechas = {}, van = 0, cola = [];
+    function sigue() { while (van < 24 && cola.length && !document.hidden && estado().puente === 'listo') { van++; var c = cola.shift(); hechas[c] = true; fetch('foto?luego=1&c=' + c, { priority: 'low' }).then(function (r) { return r.blob(); }).catch(function () {}).then(function () { van--; sigue(); }); } }
+    setInterval(function () {
+      var PC = estado(), f = PC.fotos || {}; if (document.hidden || PC.puente !== 'listo' || S.vistaInicio || !S.linea || (f.fase === 'hecho' && f.modo === 'todas')) return;
+      var clave = S.linea + '|' + !!S.plantilla[S.linea]; if (clave !== de && S.plantilla[S.linea]) { de = clave; cola = []; items(S.linea).forEach(function (it) { (imagen(it, false).match(/foto\?c=([^"&]+)/g) || []).forEach(function (x) { x = x.slice(7); if (!hechas[x] && cola.indexOf(x) < 0) cola.push(x); }); }); }
+      sigue();
+    }, 1500);
+  },
   fotos: function (PC, u) {
     var f = PC.fotos || {}, b = u.b, num = u.num, megas = u.megas, mias = f.modo === 'mias';
     if (f.fase === 'mirando') return [ajFila('Fotos', 'Mirando qué fotos hay en Drive… ' + (f.n ? num(f.n) + ' vistas.' : ''), '')];
@@ -8,9 +18,10 @@ window.CTFMovil = {
     if (f.fase === 'bajando') { var p = f.bytes ? Math.round(100 * f.van / f.bytes) : 0; return ['<div class="aj-fila"><div class="tx"><b>Descargando fotos</b><div class="pc-prog"><i style="width:' + p + '%"></i></div><small>' + num(f.hechas) + ' de ' + num(f.faltan) + ' · ' + megas(f.van) + ' de ' + megas(f.bytes) + '. Deja la app a la vista mientras baja. Si la cierras, luego sigue por donde iba.</small></div><div class="aj-acc">' + (f.parando ? '<small>Parando…</small>' : b('pararFotos', 'Parar')) + '</div></div>']; }
     if (f.fase === 'pausa') return [ajFila('Fotos', 'Se ha parado en ' + num(f.hechas) + ' de ' + num(f.faltan) + '. ' + esc(f.error || ''), b('mirarFotos', 'Seguir', 'azul') + b('borrarFotos', 'Borrar las bajadas'))];
     if (f.fase === 'vacio') return [ajFila('Fotos', mias ? 'En Drive no hay fotos guardadas de tus figuras.' : 'En Drive no hay fotos guardadas.', b('mirarFotos', 'Volver a mirar'))];
+    var lento = PC.versionWeb && PC.versionWeb < 4 ? [ajFila('Fotos más rápidas', 'Tu web usa un Code.gs anterior, que abre las fotos una a una. Cópialo, cámbialo en Apps Script y publica una versión nueva.', b('copiaCodigo', 'Copiar código', 'azul'))] : [];
     var elegir = b('fotosMias', 'Solo las de mis figuras') + b('fotosTodas', 'Todas');
     if (f.fase === 'hecho') return [ajFila(mias ? 'Guardadas las fotos de tus figuras' : 'Guardadas todas las fotos', 'Se ven sin internet. Las nuevas se traen solas.', b('mirarFotos', 'Comprobar')), ajFila('Cambiar', '', (mias ? b('fotosTodas', 'Bajar todas') : '') + b('borrarFotos', 'Borrarlas del móvil'))];
-    return [ajFila('Guardar fotos en el móvil', 'No hace falta: con internet se traen de tu Drive según las ves. Guárdalas si quieres verlas todas al instante y también sin conexión.' + (f.error ? ' ' + esc(f.error) : ''), elegir)];
+    return lento.concat([ajFila('Guardar fotos en el móvil', 'No hace falta: las que vas viendo se quedan guardadas, hasta unos 250 MB. Descárgalas si quieres tenerlas todas y a tamaño completo.' + (f.error ? ' ' + esc(f.error) : ''), elegir)]);
   },
   pestana: function (PC, u) {
     var b = u.b, L = [], r = u.resumenEstado();
@@ -38,6 +49,7 @@ window.CTFMovil = {
     return {
       bajaC: baja('leer', { r: 'Coleccion_Transformers.xlsx' }), bajaP: baja('leer', { r: 'Plantilla_Coleccion_Transformers.xlsx' }), bajaTodo: baja('todo'),
       fotosMias: function () { pc('mirarFotos', { modo: 'mias' }).catch(u.falla); }, fotosTodas: function () { pc('mirarFotos', { modo: 'todas' }).catch(u.falla); }, sinFotos: function () { pc('dejarFotos').catch(u.falla); },
+      copiaCodigo: function () { pc('codigo').then(function (t) { return navigator.clipboard.writeText(t); }).then(function () { aviso('Copiado. Pégalo en Code.gs, en lugar de lo que hay.'); }, u.falla); },
       borrarFotos: function () { pc('borrarFotos').then(function () { aviso('Fotos borradas del móvil. En Drive siguen.'); }, u.falla); },
       instalar: function () { var e = CTF.instalar; if (!e) return; CTF.instalar = null; e.prompt(); }, nueva: function () { if (CTF.nueva) CTF.nueva(); },
       ayudaMovil: function () { u.abrirV(function (c) { c.innerHTML = CTFMovil.ayuda(); }); }, reintentar: function () { u.cerrarV(); CTFP.iniciar(CTFP.url); aviso('Probando otra vez…'); }

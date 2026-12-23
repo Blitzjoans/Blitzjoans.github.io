@@ -7,11 +7,14 @@
   var falla = function (e) { aviso(errorTexto(e), true); };
 
   /* ---------- Fotos: primero la guardada en este equipo ---------- */
+  if (CTF.movil) { var fotos0 = fotos; fotos = function (it, grande) { var l = fotos0(it, grande); return grande && l.length && !/robotmode\.jpg$/.test(l[0]) ? [l[0] + '#g'].concat(l.slice(1)) : l; }; } // «#g»: esta va en grande
+  function previa(l) { return !CTF.movil || !/#g$|robotmode\.jpg$/.test(l[0]) ? '' : ' class="previa" style="background-image:url(&quot;foto?c=' + encodeURIComponent(l.map(function (u) { return u.replace(/#g$/, ''); }).filter(function (u) { return !/robotmode\.jpg$/.test(u); }).join(' ')) + '&quot;)"'; } // mientras llega la grande, la pequeña que ya se tiene
   imgHtml = function (lista, extra) {
     if (!lista.length) return ''; var k = lista.join(' ');
     if (ARCH[k]) return '<img src="' + ARCH[k] + '" alt=""' + (extra || '') + '>'; if (ARCH[k] === '') return '';
-    return '<img src="' + (CTF.movil ? '' : '/') + 'foto?c=' + encodeURIComponent(k) + '" data-mas="' + esc(k) + '" data-todas="' + esc(k) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' + (extra || '') + '>';
+    return '<img src="' + (CTF.movil ? '' : '/') + 'foto?c=' + encodeURIComponent(k) + '" data-mas="' + esc(k) + '" data-todas="' + esc(k) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' + (extra || previa(lista)) + '>';
   };
+  if (CTF.movil) CTFMovil.adelanta(function () { return PC; });
 
   document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.classList.add('ya'); }, true); // mientras carga se ve el robot, no un icono roto
 

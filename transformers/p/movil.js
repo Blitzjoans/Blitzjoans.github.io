@@ -24,10 +24,10 @@
   if ('serviceWorker' in navigator) {
     var habia = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(function (r) {
-      var mira = function () { if (r.waiting && habia) { CTF.nueva = function () { var v = 0, ya = function () { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('suelta'); if (r.waiting) r.waiting.postMessage('ya'); if (++v < 20) setTimeout(ya, 700); }; ya(); }; /* se insiste: si la versión de antes está ocupada, a veces el primer aviso no basta */ if (CTF.alNueva) CTF.alNueva(); } };
+      var mira = function () { if (r.waiting && habia) { CTF.nueva = function () { var v = 0, ya = function () { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('suelta'); if (r.waiting) r.waiting.postMessage('ya'); if (++v < 5) setTimeout(ya, 700); else if (navigator.onLine) r.unregister().then(function () { location.reload(); }); }; ya(); }; /* se insiste: si la versión de antes está ocupada, a veces el primer aviso no basta */ if (CTF.alNueva) CTF.alNueva(); } };
       mira(); r.addEventListener('updatefound', function () { var s = r.installing; if (s) s.addEventListener('statechange', mira); }); document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') r.update().catch(function () {}); });
     }).catch(function () {});
-    navigator.serviceWorker.addEventListener('message', function (e) { var c = e.data && e.data.foto, p = e.ports[0]; if (c && p) manda('foto', c).then(function (x) { p.postMessage(x); }, function () { p.postMessage(null); }); }); navigator.serviceWorker.startMessages(); // una foto que no está en el móvil: se pide a tu Drive
+    navigator.serviceWorker.addEventListener('message', function (e) { var c = e.data && e.data.foto, p = e.ports[0]; if (c && p) manda('foto', { c: c, luego: e.data.luego }).then(function (x) { p.postMessage(x); }, function () { p.postMessage(null); }); }); navigator.serviceWorker.startMessages(); // una foto que no está en el móvil: se pide a tu Drive
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (habia) location.reload(); });
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();

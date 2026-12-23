@@ -2479,7 +2479,7 @@ function fechaTexto_(f) {
  *   - Esa página solo escucha a http://localhost:8417-8421, es decir, a programas abiertos en tu propio equipo.
  *   - Solo sabe hacer lo que hay en ACCIONES_PC: tus dos hojas y las fotos de «Archivo de imágenes». Nada más de tu Drive.
  */
-const VERSION_PC = 3, PUERTOS_PC = [8417, 8418, 8419, 8420, 8421];
+const VERSION_PC = 4, PUERTOS_PC = [8417, 8418, 8419, 8420, 8421];
 const CLAVES_PC = { // qué columnas identifican cada fila en las pestañas que no son líneas
   'Precios': CAB_PRECIOS, 'Fuentes de precio': ['Línea', 'Figura', 'Año', 'Código', 'Fuente'], 'Historial de valor': ['Fecha', 'Línea'],
   'Precios de salida': ['Línea', 'Figura', 'Año', 'Código'], 'Logos': ['Línea']
@@ -2554,17 +2554,39 @@ const ACCIONES_PC = {
     return { ok: true, archivos: out, hechas: hechas };
   },
   // Las fotos en sí. Solo las que están apuntadas en el archivo de imágenes: con otro ID no devuelve nada.
+  // Con «ancho», para verlas: Google las da reducidas y todas a la vez. Sin él, para guardarlas: el archivo tal cual.
   fotos: d => {
-    const t0 = Date.now(), out = [], mapa = mapaArchivo_(), mias = {}; let tam = 0;
+    const t0 = Date.now(), out = [], mapa = mapaArchivo_(), mias = {}, ancho = Math.min(2000, Math.round(Number(d.ancho) || 0)); let tam = 0;
     Object.keys(mapa).forEach(u => { mias[mapa[u]] = true; });
+    const ya = ancho >= 50 ? fotosReducidas_((d.ids || []).filter(id => mias[id]).slice(0, 40), ancho) : {};
     for (const id of (d.ids || [])) {
       if (Date.now() - t0 > 100000 || tam > 6e6) break;
       if (!mias[id]) { out.push([id, '']); continue; }
+      if (ya[id]) { tam += ya[id].length; out.push([id, ya[id]]); continue; }
       try { const b = Utilities.base64Encode(DriveApp.getFileById(id).getBlob().getBytes()); tam += b.length; out.push([id, b]); } catch (e) { out.push([id, '']); }
     }
     return { ok: true, fotos: out };
   }
 };
+
+/** Pide a Drive varias fotos a la vez y ya reducidas. Las que no salgan así se abren luego una a una, como siempre. */
+function fotosReducidas_(ids, ancho) {
+  const out = {}, cache = CacheService.getScriptCache(), cab = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  [['mini', 40, id => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + ancho], ['entera', 8, id => 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media']].forEach(via => {
+    const faltan = ids.filter(id => !out[id]).slice(0, via[1]);
+    if (!faltan.length || cache.get('sin-' + via[0])) return;
+    let bien = 0;
+    try {
+      UrlFetchApp.fetchAll(faltan.map(id => ({ url: via[2](id), headers: cab, muteHttpExceptions: true }))).forEach((r, i) => {
+        if (r.getResponseCode() !== 200) return;
+        const b = r.getBlob(); if (!/^image\//i.test(b.getContentType() || '')) return;
+        out[faltan[i]] = Utilities.base64Encode(b.getBytes()); bien++;
+      });
+    } catch (e) { /* se abren una a una */ }
+    if (!bien && faltan.length > 2) cache.put('sin-' + via[0], '1', 3600); // por aquí no hay manera: no se insiste en una hora
+  });
+  return out;
+}
 
 function excelPC_(id) {
   for (let i = 0; ; i++) {
