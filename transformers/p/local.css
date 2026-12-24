@@ -28,3 +28,10 @@
 .aj-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.aj-tabs button{flex:0 0 auto}
 img[data-todas]:not(.ya){opacity:0}.foto img.previa,.vfoto img.previa,img.previa{background-position:center;background-size:contain;background-repeat:no-repeat}img.previa[data-todas]:not(.ya){opacity:1}
 @media(max-width:560px){.pc-dos{grid-template-columns:1fr}#pc-barra{flex-wrap:wrap;width:calc(100vw - 24px)}}
+
+/* Con toda la pantalla: el contenido pasa por debajo de la cámara, pero lo que va fijo se aparta de ella. */
+html body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+html .barra{top:0;padding-top:0}
+html #pc-barra{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+html .aviso{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+html .barrasel{padding-bottom:env(safe-area-inset-bottom,0px)}
