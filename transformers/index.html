@@ -40,9 +40,9 @@ input,select,textarea{font:inherit;color:var(--text)}
 /* cabecera */
 .zona{display:contents}
 .cab{background:var(--cab);color:#fff;padding:12px 0}
-.cab .ancho{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.marca{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;flex-grow:1}
-.estado{font-family:Inter,sans-serif;font-weight:400;font-size:13px;background:#2A2E37;color:#D7DAE0;padding:6px 10px;border-radius:999px}
+.cab .ancho{display:flex;align-items:center;gap:12px}.cab .bt{flex:none}.marca-n{flex:none;white-space:nowrap}
+.marca{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.estado{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Inter,sans-serif;font-weight:400;font-size:13px;background:#2A2E37;color:#D7DAE0;padding:6px 10px;border-radius:999px}
 .estado.err{background:#7A1D12;color:#fff}
 .bt{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--panel);display:inline-flex;align-items:center;gap:8px}
 .bt.osc{background:transparent;color:#fff;border-color:var(--muted)}
@@ -82,7 +82,7 @@ input,select,textarea{font:inherit;color:var(--text)}
 .selgrupo{flex:none;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;font-weight:600;max-width:200px}
 .lactual{flex:1 1 auto;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 10px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text)}
 .la-g{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.la-n{display:flex;align-items:baseline;gap:8px;max-width:100%;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.la-n small{font-size:13px;font-weight:600;color:var(--muted)}.la-v{font-size:12px;color:var(--muted)}
+.la-n{display:flex;align-items:baseline;gap:8px;max-width:100%;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.la-n>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.la-n small{flex:none;font-size:13px;font-weight:600;color:var(--muted)}.la-v{font-size:12px;color:var(--muted)}
 .menu-cab{display:none;align-items:center;justify-content:space-between;margin-bottom:12px}.menu-cab b{font-size:20px}
 .carril{flex:1 1 auto;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;scroll-snap-type:x proximity}.carril::-webkit-scrollbar{display:none}.chipl{scroll-snap-align:start}
 .era{flex:none;align-self:center;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-right:4px}
@@ -222,6 +222,26 @@ dl.datos dd{margin:3px 0 0;font-size:15px;overflow-wrap:anywhere}
 #imprimir .ptexto{margin:6px 0}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;padding:0 6px;cursor:pointer}
 .chk input{width:20px;height:20px}
+/* vista de una línea: ficha, filtros y cómo se ve */
+.panel.lin{padding:20px 24px;margin-bottom:12px}
+.lin-cab{display:flex;align-items:center;gap:20px}.lin-logo{flex:none}.lin-logo img{display:block;max-height:60px;max-width:220px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}
+:root[data-tema=oscuro] .lin-logo img{filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
+.lin-tx{flex:1 1 auto;min-width:0}.lin-tx h1{margin:0;font-size:32px;line-height:1.1;overflow-wrap:break-word}.lin-tx .meta{margin-top:4px}
+.lin-acc{flex:none;display:flex;gap:8px}.lin i{font-style:normal}.bt.puntos{width:44px;padding:0;justify-content:center;font-size:20px;line-height:1}
+.lin-dat{display:flex;align-items:flex-end;gap:32px;margin-top:18px}.lin-dat .prog{flex:1 1 auto;max-width:560px}.lin-val{flex:none;margin-left:auto;text-align:right;font-size:14px;line-height:1.45}
+.panel.filtros{padding:14px 24px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.fl-n{flex:0 0 56px;font-size:13px;color:var(--muted)}.fl .seg{flex:none}.fl .seg i,.vista .seg i{font-style:normal}.fl .busca{flex:1 1 200px;min-width:0;margin-left:auto;background:var(--bg)}
+.fl .seg button>span::first-letter{text-transform:uppercase}.fl .seg button>span{display:block;white-space:nowrap}
+.fl-chips{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+.vista{display:flex;align-items:center;gap:10px;margin:0 4px 20px}.vista-n{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px}.vista-n .mini-bt{padding:6px 0;text-align:left}.vista .seg{background:var(--soft2)}.vista .bt,.vista .seg{flex:none}.vista .bt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+@media (min-width:1200px){.panel.lin{display:flex;align-items:center;gap:32px}.lin .lin-cab{display:contents}.lin-logo{margin-right:-12px}.lin-tx{flex:0 1 auto}.lin-dat{flex:1 1 0;min-width:0;margin:0;order:1;align-items:center}.lin-dat .prog{margin-left:auto;max-width:360px}.lin-val{margin:0}.lin-acc{order:2}}
+@media (max-width:1000px){.fila .c{display:none}.fila .f{flex-basis:104px}.fila .e{flex-basis:96px}.lin-logo img{max-width:190px}.lin-cab{gap:16px}.fl .busca{max-width:none}}
+@media (max-width:800px){.fl .seg i{display:none}}
+@media (max-width:640px){.panel.lin{padding:16px}.lin-cab{flex-wrap:wrap;gap:12px}.lin-logo img{max-height:44px;max-width:130px}.lin-acc i{display:none}.lin-acc{margin-left:auto}.lin-tx{order:3;flex:1 0 100%}.lin-tx h1{font-size:26px}
+.sin-logo .lin-tx{order:0;flex:1 1 0}.lin-dat{flex-direction:column;align-items:stretch;gap:12px;margin-top:14px}.lin-dat .prog{max-width:none;min-width:0}.lin-val{margin:0;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.panel.filtros{padding:12px;gap:10px}.fl{flex-wrap:wrap;gap:10px}.fl-n{display:none}.fl .busca{flex:1 0 100%;max-width:none;order:-1}.fl .seg{flex:1 1 100%}.fl .seg button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:13px}
+.fl-chips{flex:1 0 100%;width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px}.fl-chips::-webkit-scrollbar{display:none}.fl-chips .chip{flex:none}
+.vista{margin:0 2px 16px}.vista-n{flex-direction:column;align-items:flex-start;font-size:14px}.vista-n .mini-bt{min-height:26px;padding:2px 0}.vista .seg i{display:none}.vista .seg button{padding:8px 11px}.vista .bt{padding:10px 12px;font-size:14px}}
 .grupo .gt{flex-wrap:wrap}
 .gacc{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .selmarca{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:8px;border:2px solid var(--border);background:var(--panel);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;z-index:2}
@@ -232,7 +252,6 @@ dl.datos dd{margin:3px 0 0;font-size:15px;overflow-wrap:anywhere}
 .barrasel .ancho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
 @media (max-width:560px){.barrasel .bt{padding:8px 10px;min-height:40px}.barrasel .ancho{gap:6px}}
 .cont{padding-bottom:110px}
-.menu-linea{margin-top:-8px}
 .card{border-top:6px solid var(--fc,#888)}
 .card{background:color-mix(in srgb,var(--fc,#888) 16%,var(--panel))}
 .card{border-color:color-mix(in srgb,var(--fc,#888) 50%,var(--line2));border-top-color:var(--fc,#888)}
@@ -276,7 +295,7 @@ button.tv:hover{background:var(--hover)}
 @media (max-width:700px){.tv{grid-template-columns:1.6fr 1fr 1fr}.tv>span:nth-child(2),.tv>span:nth-child(3),.tv>span:nth-child(6){display:none}.tv.mini{grid-template-columns:1.6fr 1fr auto}.tv.mini>span:nth-child(2){display:none}}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .marca[data-a=inicio]{cursor:pointer}
-.chk.infl{display:inline-flex;min-height:36px;font-weight:600;color:var(--text);margin-right:8px;padding:0}.chk.infl input{width:20px;height:20px}
+.inicio .chk.infl{margin-top:10px}.chk.infl{display:inline-flex;min-height:36px;font-weight:600;color:var(--text);margin-right:8px;padding:0}.chk.infl input{width:20px;height:20px}
 .kpi-bt{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.kpi-bt:hover{background:var(--soft2)}.kpi-bt small{color:var(--accent-tx)}
 .lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .lcard{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -304,7 +323,10 @@ button.tv:hover{background:var(--hover)}
 .leyenda{display:flex;gap:18px;font-size:13px;color:var(--muted2);margin-top:4px}
 .leyenda span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--accent)}
 .leyenda .l-inv::before{background:var(--muted)}
-@media (max-width:560px){.solo-ancho{display:none}.cab .bt{padding:8px 12px;min-height:40px}.cab .ancho{gap:8px}.marca{flex-basis:100%;font-size:17px}}
+@media (max-width:1000px){.solo-pc{display:none}.selgrupo{max-width:168px}}
+@media (max-width:640px){.cab .ancho{flex-wrap:wrap;gap:8px}.cab .bt{flex:1 1 auto;justify-content:center;padding:8px 12px;min-height:40px}.cab .cab-tema{flex:0 0 52px}.marca{flex-basis:100%;font-size:17px;flex-wrap:wrap;row-gap:4px}}
+@media (max-width:400px){.marca{font-size:15.5px;gap:8px}.estado{font-size:12px;padding:5px 9px}}
+@media (max-width:380px){.marca{font-size:15px;gap:6px}.estado{padding:5px 8px}.marca svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -536,9 +558,9 @@ try {
     window.scrollTo(0, 0);
   });
 } catch (e) { /* fuera de Apps Script */ }
-function hayVentana() { return !!(S.sel || S.anadir || S.ajustesAbierto || S.menu || S.logoEdit || S.confirmar || S.precioForm || S.fuenteForm); }
+function hayVentana() { return !!(S.sel || S.anadir || S.ajustesAbierto || S.menu || S.menuLinea || S.logoEdit || S.confirmar || S.precioForm || S.fuenteForm); }
 function paginaPara(n) { return misLineas().some(l => l.n === n) ? 0 : paginaDe(n); }
-function limpiarVentanas() { S.precioForm = null; S.fuenteForm = null; S.fotoSel = ''; S.confirmar = null; S.logoEdit = null; S.aMano = null; S.sel = null; S.nuevo = null; S.anadir = false; S.ajustesAbierto = false; S.menu = false; S.confirmarQuitar = false; }
+function limpiarVentanas() { S.precioForm = null; S.fuenteForm = null; S.fotoSel = ''; S.confirmar = null; S.logoEdit = null; S.aMano = null; S.sel = null; S.nuevo = null; S.anadir = false; S.ajustesAbierto = false; S.menu = false; S.menuLinea = false; S.confirmarQuitar = false; }
 function irAInicio() { S.nav++; limpiarVentanas(); S.vistaInicio = true; S.vistaValor = false; S.menuLinea = false; S.selMode = false; S.selIds.clear(); S.inicioQ = ''; S.fac = 'all'; S.q = ''; anotarRuta(); pintar(); }
 function irAValor() { S.nav++; limpiarVentanas(); S.vistaValor = true; S.selMode = false; S.selIds.clear(); if (!S.val) cargarVal(); anotarRuta(); pintar(); }
 
@@ -662,11 +684,11 @@ function pintar() {
 
 function cabecera() {
   return '<header class="cab"><div class="ancho">' +
-    '<div class="marca" data-a="inicio" role="button" tabindex="0" title="Ir al inicio">' + ROBOT('#FFFFFF').replace('width="44" height="44"', 'width="28" height="28"') + 'Colección Transformers <span id="estado" class="estado"></span></div>' +
+    '<div class="marca" data-a="inicio" role="button" tabindex="0" title="Ir al inicio">' + ROBOT('#FFFFFF').replace('width="44" height="44"', 'width="28" height="28"') + '<span class="marca-n">Colección Transformers</span> <span id="estado" class="estado"></span></div>' +
     '<button class="bt osc" data-a="vistaValor" aria-pressed="' + !!S.vistaValor + '">€ Valor</button>' +
-    '<button class="bt osc" data-a="copia" aria-label="Copia en Excel">Copia<span class="solo-ancho"> en Excel</span></button>' +
-    '<button class="bt osc" data-a="tema" aria-label="' + (temaActual() === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro') + '" title="Modo claro / oscuro">' + (temaActual() === 'oscuro' ? '☀' : '☾') + '</button>' +
-    '<button class="bt osc" data-a="ajustes" aria-label="Ajustes">⚙<span class="solo-ancho"> Ajustes</span></button>' +
+    '<button class="bt osc solo-pc" data-a="copia">Copia en Excel</button>' +
+    '<button class="bt osc cab-tema" data-a="tema" aria-label="' + (temaActual() === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro') + '" title="Modo claro / oscuro">' + (temaActual() === 'oscuro' ? '☀' : '☾') + '</button>' +
+    '<button class="bt osc" data-a="ajustes" aria-label="Ajustes">⚙ Ajustes</button>' +
     '</div></header>';
 }
 
@@ -678,7 +700,7 @@ function barra() {
   const total = S.lineas.filter(l => !l.soloMia).length;
   // Escritorio: botón de todas, grupo (desplegable) y carril de líneas que se desliza con las flechas.
   let h = '<div class="barra"><div class="ancho bdesk">' +
-    '<button class="btodas" data-a="menu" aria-expanded="' + S.menu + '">' + ICONO_MENU + 'Todas las líneas (' + total + ')</button>' +
+    '<button class="btodas" data-a="menu" aria-expanded="' + S.menu + '">' + ICONO_MENU + '<span>Todas<span class="solo-pc"> las líneas</span> (' + total + ')</span></button>' +
     '<label class="oculto" for="selGrupo">Grupo de líneas</label><select id="selGrupo" class="selgrupo" data-a="grupo">' +
     ps.map((x, i) => '<option value="' + i + '"' + (i === S.pagina ? ' selected' : '') + '>' + esc(x.nombre) + ' (' + x.lineas.length + ')</option>').join('') + '</select>' +
     '<button class="flecha" data-a="desliza" data-d="-1" aria-label="Ver líneas anteriores">‹</button><div class="carril">';
@@ -689,7 +711,7 @@ function barra() {
   const g = grupoDeLinea(), pos = g.lineas.findIndex(l => l.n === S.linea), act = S.lineas.find(l => l.n === S.linea);
   h += '<div class="ancho bmov"><button class="flecha" data-a="lineaSig" data-d="-1" aria-label="Línea anterior"' + (g.lineas.length < 2 ? ' disabled' : '') + '>‹</button>' +
     '<button class="lactual" data-a="menu" aria-expanded="' + S.menu + '" aria-label="Cambiar de línea"><span class="la-g">' + esc(g.nombre) + (pos >= 0 ? ' · ' + (pos + 1) + ' de ' + g.lineas.length : '') + '</span>' +
-    '<span class="la-n">' + esc(S.vistaValor ? 'Elegir línea' : (S.linea || 'Elegir línea')) + (act && !S.vistaValor ? '<small>' + cuenta(act) + '</small>' : '') + '<span class="la-v" aria-hidden="true">▾</span></span></button>' +
+    '<span class="la-n"><span>' + esc(S.vistaValor ? 'Elegir línea' : (S.linea || 'Elegir línea')) + '</span>' + (act && !S.vistaValor ? '<small>' + cuenta(act) + '</small>' : '') + '<span class="la-v" aria-hidden="true">▾</span></span></button>' +
     '<button class="flecha" data-a="lineaSig" data-d="1" aria-label="Línea siguiente"' + (g.lineas.length < 2 ? ' disabled' : '') + '>›</button></div>';
   if (S.menu) h += menuLineas();
   return h + '</div>';
@@ -744,34 +766,28 @@ function principal() {
   const vis = todos.filter(it => pasa(it) && (S.fac === 'all' || v(it, 'Facción') === S.fac) && (!q || norm(v(it, 'Figura')).includes(q)));
   S._vis = vis; S._campo = todos.some(it => v(it, 'Clase')) ? 'Clase' : (todos.some(it => v(it, 'Subgrupo')) ? 'Subgrupo' : null);
 
-  let h = '<div class="panel"><div class="titulo"><div><div class="meta">' + esc(rango) + (rango ? ' · ' : '') + todas.size + ' productos en el catálogo' + (nDesc ? ' (' + nDesc + ' descartados)' : '') + (lin.soloMia ? ' · línea solo de tu colección' : '') + resumenValorLinea(n) + '</div>' +
-    '<h1>' + esc(n) + '</h1>' + logoHtml(n) + '</div>' +
-    '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px">' +
-    '<button class="bt azul" data-a="anadir" style="min-height:48px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Añadir figura</button>' +
-    '<div class="prog"><div class="t"><span><b>' + mias + '</b> de ' + tot + ' en tu colección</span><span class="meta">' + pct + ' %</span></div><div class="b"><div style="width:' + pct + '%"></div></div></div></div></div>' +
-    '<div class="ctr"><span style="font-size:14px;font-weight:600;margin-right:4px">Mostrar</span><div class="seg" role="group" aria-label="Mostrar">';
-  [['todo', 'Todo'], ['tengo', 'Lo que tengo'], ['falta', 'Lo que me falta']].concat(nDesc ? [['desc', 'Descartadas (' + nDesc + ')']] : []).forEach(([k, l]) => { h += '<button data-a="mostrar" data-k="' + k + '" aria-pressed="' + (S.mostrar === k) + '">' + l + '</button>'; });
-  h += '</div>';
-  if (facs.length > 1) {
-    h += '<span class="sep"></span><button class="chip" data-a="fac" data-k="all" aria-pressed="' + (S.fac === 'all') + '">Todas las facciones</button>';
-    facs.forEach(f => { h += '<button class="chip" data-a="fac" data-k="' + esc(f) + '" aria-pressed="' + (S.fac === f) + '">' + esc(f) + '</button>'; });
-  }
-  h += '</div><div class="ctr" style="margin-top:12px"><label for="q" class="oculto">Buscar figura</label><input id="q" class="busca" type="search" data-i="q" value="' + esc(S.q) + '" placeholder="Buscar en ' + esc(n) + '…">' +
-    '<label class="chk"><input type="checkbox" data-a="ocultarDesc"' + (S.ocultarDesc ? ' checked' : '') + '>Ocultar descartadas</label>' +
-    '<button class="bt" data-a="selMode" aria-pressed="' + S.selMode + '" style="margin-left:auto">' + (S.selMode ? '✓ Seleccionando' : '☐ Seleccionar') + '</button>' +
-    '<button class="bt" data-a="menuLinea" aria-expanded="' + !!S.menuLinea + '" title="Descartar o recuperar toda la línea, imprimir">⋯ Línea</button>' +
-    '<div class="seg" role="group" aria-label="Vista">' +
-    '<button data-a="vista" data-k="cuad" aria-pressed="' + (S.vista === 'cuad') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Cuadrícula</button>' +
-    '<button data-a="vista" data-k="lista" aria-pressed="' + (S.vista === 'lista') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Lista</button></div></div></div>';
+  const logo = S.logos && S.logos[n], filtra = S.fac !== 'all' || !!q || S.mostrar !== 'todo';
+  // Tres zonas, cada una con lo suyo: qué línea es, qué quieres ver de ella y cómo lo ves.
+  let h = '<div class="panel lin' + (logo ? '' : ' sin-logo') + '"><div class="lin-cab">' + (logo ? '<div class="lin-logo">' + imgHtml([logo]).replace('alt=""', 'alt="Logo de ' + esc(n) + '"') + '</div>' : '') +
+    '<div class="lin-tx"><h1>' + esc(n) + '</h1><div class="meta">' + [esc(rango), todas.size + ' en el catálogo', nDesc ? nDesc + (nDesc === 1 ? ' descartada' : ' descartadas') : '', lin.soloMia ? 'línea solo de tu colección' : ''].filter(Boolean).join(' · ') + '</div></div>' +
+    '<div class="lin-acc"><button class="bt azul" data-a="anadir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Añadir<i> figura</i></span></button>' +
+    '<button class="bt puntos" data-a="menuLinea" aria-haspopup="dialog" aria-label="Más opciones de ' + esc(n) + '" title="Logo, imprimir, descartar o recuperar">⋯</button></div></div>' +
+    '<div class="lin-dat"><div class="prog"><div class="t"><span><b>' + mias + '</b> de ' + tot + ' en tu colección</span><span class="meta">' + pct + ' %</span></div><div class="b"><div style="width:' + pct + '%"></div></div></div>' + resumenValorLinea(n) + '</div></div>';
 
-  if (S.menuLinea) {
-    const dl = descartables(todos), rl = recuperables(todos);
-    h += '<div class="panel menu-linea"><b>' + esc(n) + '</b><div class="acc" style="margin-top:10px">' +
-      '<button class="bt" data-a="imprimirLista">🖨 Imprimir lista</button>' +
-      (dl.length ? '<button class="bt" data-a="descLinea">' + (lineaActiva(n) ? 'Descartar todo lo que me falta (' : 'Descartar la línea entera (') + dl.length + ')</button>' : '') +
-      (rl.length ? '<button class="bt" data-a="recLinea">Recuperar todas las descartadas (' + rl.length + ')</button>' : '') +
-      '</div><div class="meta" style="margin-top:8px">Descartar no toca las que tienes, has pedido o están en tu wishlist. Una línea en la que no te queda nada sale de «Mis líneas»; la sigues teniendo en «Todas las líneas».</div></div>';
-  }
+  h += '<div class="panel filtros"><div class="fl"><b class="fl-n">Mostrar</b><div class="seg" role="group" aria-label="Mostrar">';
+  [['todo', 'Todo'], ['tengo', '<i>Lo que </i>tengo'], ['falta', '<i>Lo que </i>me falta']].concat(nDesc ? [['desc', 'Descartadas<i> (' + nDesc + ')</i>']] : []).forEach(([k, l]) => { h += '<button data-a="mostrar" data-k="' + k + '" aria-pressed="' + (S.mostrar === k) + '"><span>' + l + '</span></button>'; });
+  h += '</div><label for="q" class="oculto">Buscar figura</label><input id="q" class="busca" type="search" data-i="q" value="' + esc(S.q) + '" placeholder="Buscar en ' + esc(n) + '…"></div>';
+  if (facs.length > 1) h += '<div class="fl"><b class="fl-n">Facción</b><div class="fl-chips" role="group" aria-label="Facción">' +
+    [['all', 'Todas']].concat(facs.map(f => [f, f])).map(([k, l]) => '<button class="chip" data-a="fac" data-k="' + esc(k) + '" aria-pressed="' + (S.fac === k) + '">' + esc(l) + '</button>').join('') + '</div></div>';
+  h += '</div>';
+
+  h += '<div class="vista"><div class="vista-n"><b>' + vis.length + (vis.length === 1 ? ' figura' : ' figuras') + '</b>' +
+    (filtra ? '<button class="mini-bt" data-a="quitarFiltros">Quitar filtros</button>' : '') +
+    (S.mostrar === 'todo' && nDesc ? '<button class="mini-bt" data-a="ocultarDesc">' + (S.ocultarDesc ? 'Ver descartadas' : 'Ocultar descartadas') + '</button>' : '') + '</div>' +
+    '<button class="bt" data-a="selMode" aria-pressed="' + S.selMode + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect>' + (S.selMode ? '<path d="M8 12.5l3 3 5-6.5"></path>' : '') + '</svg>' + (S.selMode ? 'Seleccionando' : 'Seleccionar') + '</button>' +
+    '<div class="seg" role="group" aria-label="Vista">' +
+    '<button data-a="vista" data-k="cuad" aria-label="Cuadrícula" aria-pressed="' + (S.vista === 'cuad') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg><i>Cuadrícula</i></button>' +
+    '<button data-a="vista" data-k="lista" aria-label="Lista" aria-pressed="' + (S.vista === 'lista') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><i>Lista</i></button></div></div>';
   // grupos
   const campo = todos.some(it => v(it, 'Clase')) ? 'Clase' : (todos.some(it => v(it, 'Subgrupo')) ? 'Subgrupo' : null);
   const gs = [], gi = {};
@@ -914,7 +930,7 @@ function filaLista(it) {
 }
 
 /* ---------- Ficha ---------- */
-function ventanas() { return ficha() + anadir() + ajustes() + ventanaLogo() + barraSel() + ventanaConfirmar() + ventanaPrecio() + ventanaFuentes(); }
+function ventanas() { return ficha() + anadir() + ajustes() + ventanaLinea() + ventanaLogo() + barraSel() + ventanaConfirmar() + ventanaPrecio() + ventanaFuentes(); }
 
 /* ---------- Descartar / recuperar por lotes ---------- */
 // Descartables por grupo o línea: las que no están en tu colección o están como «No». Nunca las que tienes, pedidas o en wishlist.
@@ -958,7 +974,7 @@ function recuperarItems(its) {
   p.then(() => { aviso(its.length + (its.length === 1 ? ' figura recuperada.' : ' figuras recuperadas.')); pintar(); })
     .catch(e => { aviso('No se ha recuperado: ' + errorTexto(e), true); pintar(); });
 }
-function confirmar(titulo, texto, boton, fn) { S.confirmar = { titulo: titulo, texto: texto, boton: boton, fn: fn }; pintar(); }
+function confirmar(titulo, texto, boton, fn) { S.menuLinea = false; S.confirmar = { titulo: titulo, texto: texto, boton: boton, fn: fn }; pintar(); }
 function ventanaConfirmar() {
   const c = S.confirmar; if (!c) return '';
   return '<div class="fondo" data-a="fondo"><div class="vent" role="dialog" aria-modal="true" aria-label="' + esc(c.titulo) + '" style="max-width:520px;padding:24px">' +
@@ -977,12 +993,22 @@ function barraSel() {
     '<button class="bt negro" data-a="selMode">Hecho</button></div></div>';
 }
 
-/* ---------- Logo de la línea ---------- */
-function logoHtml(n) {
-  const u = S.logos && S.logos[n];
-  if (u) return '<div class="logo">' + imgHtml([u]).replace('alt=""', 'alt="Logo de ' + esc(n) + '"') + '<button class="mini-bt" data-a="logo">Cambiar</button></div>';
-  return '<div class="logo"><button class="mini-bt" data-a="logo">+ Añadir logo</button></div>';
+/* ---------- Más opciones de la línea ---------- */
+function ventanaLinea() {
+  if (!S.menuLinea || !S.linea || S.vistaInicio || S.vistaValor) return '';
+  const n = S.linea, its = lineaItems(), dl = descartables(its).length, rl = recuperables(its).length, act = lineaActiva(n);
+  const desc = [];
+  if (dl) desc.push(ajFila(act ? 'Descartar lo que me falta' : 'Descartar la línea entera', act ? 'No toca las que tienes, has pedido o están en tu wishlist.' : 'La línea sale de «Mis líneas»; la sigues teniendo en «Todas las líneas».', ajBoton('descLinea', 'Descartar ' + dl)));
+  if (rl) desc.push(ajFila('Recuperar las descartadas', 'Vuelven a contar en el total de la línea.', ajBoton('recLinea', 'Recuperar ' + rl)));
+  return '<div class="fondo arriba" data-a="fondo"><div class="vent aj" role="dialog" aria-modal="true" aria-label="Opciones de ' + esc(n) + '">' +
+    '<div class="aj-cab"><h2>' + esc(n) + '</h2><button class="cerrar" data-a="cerrar" aria-label="Cerrar">×</button></div><div class="aj-cuerpo">' +
+    ajSec('Esta línea', [
+      ajFila('Logo', 'El que sale arriba y en el inicio.', ajBoton('logo', S.logos && S.logos[n] ? 'Cambiar' : 'Añadir')),
+      ajFila('Imprimir la lista', 'Solo las figuras que se ven ahora, con los filtros que tengas puestos.', ajBoton('imprimirLista', 'Imprimir'))]) +
+    (desc.length ? ajSec('Descartadas', desc) : '') + '</div></div></div>';
 }
+
+/* ---------- Logo de la línea ---------- */
 function ventanaLogo() {
   if (!S.logoEdit) return '';
   const u = S.logoEdit.url;
@@ -1660,7 +1686,7 @@ function resumenValorLinea(n) {
   const val = filas.reduce((s, r) => s + (Number(r['Valor est. (€)']) || 0), 0), inv = filas.reduce((s, r) => s + invertidoDe(r, n).eur, 0);
   if (!val && !inv) return '';
   const dif = val - inv;
-  return ' · Lo tuyo vale <b>' + esc(euros(val)) + '</b>' + (inv ? ' (invertido ' + esc(euros(inv)) + ', <span class="' + (dif >= 0 ? 'pos' : 'neg') + '">' + (dif >= 0 ? '+' : '−') + esc(euros(Math.abs(dif))) + '</span>)' : '');
+  return '<div class="lin-val"><div>Lo tuyo vale <b>' + esc(euros(val)) + '</b></div>' + (inv ? '<div class="meta">Invertido ' + esc(euros(inv)) + ' · <span class="' + (dif >= 0 ? 'pos' : 'neg') + '">' + (dif >= 0 ? '+' : '−') + esc(euros(Math.abs(dif))) + '</span></div>' : '') + '</div>';
 }
 
 function bloqueValor(it) {
@@ -1984,7 +2010,7 @@ document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-a]'); if (!el) return;
   const a = el.getAttribute('data-a');
   if (a === 'fondo') { if (ev.target === el) cerrar(); return; }
-  if (a === 'semanal' || a === 'fotosDrive' || a === 'ocultarDesc' || a === 'valMensual' || a === 'valImportar' || a === 'inflacion' || a === 'fotosImportar' || a === 'grupo') return; // lo gestiona 'change'
+  if (a === 'semanal' || a === 'fotosDrive' || a === 'valMensual' || a === 'valImportar' || a === 'inflacion' || a === 'fotosImportar' || a === 'grupo') return; // lo gestiona 'change'
   ev.preventDefault();
   if (S.modo === 'editar' && S.sel && document.querySelector('.vent [data-c]')) leerFormulario();
   switch (a) {
@@ -1999,6 +2025,8 @@ document.addEventListener('click', ev => {
     case 'linea': { const n = el.getAttribute('data-n'); if (S.menu || S.vistaInicio || S.vistaValor) { S.pagina = paginaPara(n); S._carrilMovido = false; } irALinea(n); window.scrollTo(0, 0); break; }
     case 'mostrar': S.mostrar = el.getAttribute('data-k'); pintar(); break;
     case 'fac': S.fac = el.getAttribute('data-k'); pintar(); break;
+    case 'quitarFiltros': S.fac = 'all'; S.q = ''; S.mostrar = 'todo'; pintar(); break;
+    case 'ocultarDesc': S.ocultarDesc = !S.ocultarDesc; recordar(); pintar(); break;
     case 'vista': S.vista = el.getAttribute('data-k'); recordar(); pintar(); break;
     case 'ver': {
       const id = el.getAttribute('data-id');
@@ -2018,7 +2046,7 @@ document.addEventListener('click', ev => {
       confirmar('Recuperar «' + g + '»', 'Vuelven a contar ' + its.length + ' figuras descartadas.', 'Recuperar ' + its.length, () => recuperarItems(its)); break; }
     case 'descLinea': { const its = descartables(lineaItems()), entera = !lineaActiva(S.linea);
       confirmar(entera ? 'Descartar la línea ' + S.linea : 'Descartar lo que te falta de ' + S.linea,
-        entera ? 'Se descartan sus ' + its.length + ' figuras y la línea sale de «Mis líneas». Quedan al final de su pestaña en tu hoja: si cambias de idea, la encuentras en «Todas las líneas» y pulsas «⋯ Línea › Recuperar todas».'
+        entera ? 'Se descartan sus ' + its.length + ' figuras y la línea sale de «Mis líneas». Quedan al final de su pestaña en tu hoja: si cambias de idea, la encuentras en «Todas las líneas» y pulsas «⋯ › Recuperar las descartadas».'
           : 'Se descartan ' + its.length + ' figuras. Las que tienes, has pedido o están en tu wishlist no se tocan. Quedarán al final de la pestaña de tu hoja, por si algún día las recuperas.',
         'Descartar ' + its.length, () => { descartarItems(its); if (!misLineas().some(l => l.n === S.linea)) { S.pagina = paginaDe(S.linea); S._carrilMovido = false; pintar(); } }); break; }
     case 'recLinea': { const its = recuperables(lineaItems());
@@ -2128,10 +2156,10 @@ document.addEventListener('click', ev => {
     case 'valFoto': valLlamar('fotoValorMensual', [], () => 'Foto del valor guardada.'); break;
     case 'fotoSel': S.fotoSel = el.getAttribute('data-d') || ''; pintar(); break;
     case 'imprimirFicha': { const it = itemSel(); if (it) imprimir(htmlFicha(it)); break; }
-    case 'imprimirLista': imprimir(htmlLista()); break;
+    case 'imprimirLista': S.menuLinea = false; pintar(); imprimir(htmlLista()); break;
     case 'tema': ponerTema(temaActual() === 'oscuro' ? 'claro' : 'oscuro'); break;
     case 'ponerTema': ponerTema(el.getAttribute('data-k')); break;
-    case 'logo': S.logoEdit = { url: (S.logos && S.logos[S.linea]) || '' }; pintar(); { const i = document.getElementById('lu'); if (i) i.focus(); } break;
+    case 'logo': S.menuLinea = false; S.logoEdit = { url: (S.logos && S.logos[S.linea]) || '' }; pintar(); { const i = document.getElementById('lu'); if (i) i.focus(); } break;
     case 'logoGuardar': { const u = (document.getElementById('lu') || {}).value || ''; if (u && !fotoOk(u.trim())) { aviso('Tiene que ser una dirección que empiece por https://', true); break; } guardarLogo(u.trim()); break; }
     case 'logoQuitar': guardarLogo(''); break;
     case 'copia': hacerCopia(); break;
@@ -2155,7 +2183,6 @@ document.addEventListener('change', ev => {
       return 'Importado: ' + t.join(', ') + '.'; });
     lector.readAsText(f); el.value = ''; return;
   }
-  if (el.getAttribute('data-a') === 'ocultarDesc') { S.ocultarDesc = el.checked; recordar(); pintar(); return; }
   if (el.getAttribute('data-a') === 'inflacion') { S.inflacion = el.checked; recordar(); pintar(); return; }
   if (el.getAttribute('data-a') === 'fotosImportar') {
     const f = el.files && el.files[0]; if (!f) return;
